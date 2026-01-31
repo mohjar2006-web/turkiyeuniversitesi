@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدليل الاستراتيجي: جامعات تركيا الحكومية (2025)</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts: Tajawal -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #f8fafc; color: #1e293b; }
+        
+        /* Chart Wrapper */
+        .chart-wrapper { position: relative; height: 350px; width: 100%; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Card Effects */
+        .uni-card { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid #e2e8f0; }
+        .uni-card:hover { transform: translateY(-4px); box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1); border-color: #3b82f6; }
+
+        /* Acceptance Rate Colors */
+        .rate-high { color: #16a34a; background-color: #dcfce7; border: 1px solid #bbf7d0; } /* > 50% */
+        .rate-med { color: #d97706; background-color: #fef3c7; border: 1px solid #fde68a; } /* 15-50% */
+        .rate-low { color: #dc2626; background-color: #fee2e2; border: 1px solid #fecaca; } /* < 15% */
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white sticky top-0 z-50 shadow-xl border-b border-slate-700 backdrop-blur-md bg-opacity-95">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-blue-900/50">TR</div>
+                <div>
+                    <h1 class="text-lg font-bold leading-none tracking-wide">دليل الجامعات التركية</h1>
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">تحليل القبول والتصنيف 2025</span>
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="document.getElementById('directory').scrollIntoView({behavior: 'smooth'})" class="hidden md:flex bg-blue-600 hover:bg-blue-500 px-5 py-2 rounded-full text-sm font-bold transition items-center gap-2 shadow-lg shadow-blue-900/20 ring-2 ring-blue-500/50 ring-offset-2 ring-offset-slate-900">
+                    <i class="fas fa-search"></i> الدليل الشامل
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Dashboard -->
+    <section class="py-10 container mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Global Rank Chart -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 lg:col-span-8 flex flex-col">
+                <div class="mb-4 flex justify-between items-end">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fas fa-globe-europe text-blue-500"></i>
+                            النخبة العالمية (أفضل 10 جامعات)
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1">توزيع الجامعات حسب متوسط تصنيفات QS و THE و URAP لعام 2025</p>
+                    </div>
+                </div>
+                <div class="chart-wrapper flex-grow">
+                    <canvas id="globalChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="lg:col-span-4 space-y-4">
+                <!-- Card 1 -->
+                <div class="bg-gradient-to-br from-blue-50 to-white p-5 rounded-2xl shadow-sm border border-blue-100 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-blue-500 rounded-full opacity-5 -mr-10 -mt-10 group-hover:scale-110 transition-transform"></div>
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <p class="text-xs font-bold text-blue-500 uppercase tracking-wider">القدرة الاستيعابية</p>
+                            <h4 class="text-3xl font-black text-slate-800 mt-1">120K+</h4>
+                        </div>
+                        <div class="p-3 bg-white rounded-xl shadow-sm text-blue-600"><i class="fas fa-users text-xl"></i></div>
+                    </div>
+                    <p class="text-xs text-slate-500">إجمالي مقاعد الأجانب (الكوتا) المتاحة هذا العام.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-gradient-to-br from-emerald-50 to-white p-5 rounded-2xl shadow-sm border border-emerald-100 relative overflow-hidden group">
+                     <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500 rounded-full opacity-5 -mr-10 -mt-10 group-hover:scale-110 transition-transform"></div>
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <p class="text-xs font-bold text-emerald-600 uppercase tracking-wider">أعلى نسبة قبول</p>
+                            <h4 class="text-3xl font-black text-slate-800 mt-1">%92</h4>
+                        </div>
+                        <div class="p-3 bg-white rounded-xl shadow-sm text-emerald-600"><i class="fas fa-check-circle text-xl"></i></div>
+                    </div>
+                    <p class="text-xs text-slate-500">في الجامعات النامية (مثل: شرناق، هكاري، كارابوك).</p>
+                </div>
+
+                <!-- Insight Box -->
+                <div class="bg-slate-800 p-5 rounded-2xl shadow-lg text-white border border-slate-700">
+                    <h4 class="font-bold text-sm mb-2 flex items-center gap-2 text-amber-400"><i class="fas fa-lightbulb"></i> معلومة استراتيجية</h4>
+                    <p class="text-xs leading-relaxed opacity-90">
+                        الجامعات ذات <span class="text-green-400 font-bold">نسبة قبول > 70%</span> هي بوابتك الأسرع لتركيا، بينما جامعات <span class="text-red-400 font-bold">Top 500</span> تتطلب ملفاً أكاديمياً شبه مثالي (SAT 1400+).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter & Directory -->
+    <section id="directory" class="py-6 container mx-auto px-4 min-h-screen">
+        
+        <!-- Controls Toolbar -->
+        <div class="bg-white p-4 rounded-2xl shadow-lg shadow-slate-200/50 border border-slate-200 mb-8 sticky top-20 z-40 transition-all duration-300">
+            <div class="flex flex-col xl:flex-row gap-4 justify-between items-end xl:items-center">
+                
+                <div class="flex flex-col md:flex-row gap-3 flex-grow w-full">
+                    <!-- Search -->
+                    <div class="relative flex-grow group">
+                        <i class="fas fa-search absolute right-4 top-3.5 text-slate-400 group-focus-within:text-blue-500 transition-colors"></i>
+                        <input type="text" id="searchInput" placeholder="ابحث عن جامعة، مدينة، أو تخصص..." 
+                               class="w-full pr-10 pl-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none transition-all shadow-sm">
+                    </div>
+                    
+                    <!-- Filters -->
+                    <select id="sortFilter" class="bg-slate-50 border border-slate-200 text-slate-700 py-3 px-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer min-w-[220px] shadow-sm hover:bg-slate-100 transition-colors">
+                        <option value="acceptDesc">⚡ الأسهل قبولاً (الأعلى نسبة)</option>
+                        <option value="acceptAsc">🔥 الأصعب قبولاً (النخبة)</option>
+                        <option value="globalAsc">🌍 الأفضل عالمياً (Global Rank)</option>
+                        <option value="quotaDesc">🎓 الأكثر مقاعد (الكوتا)</option>
+                    </select>
+
+                    <!-- View Toggle -->
+                    <div class="flex bg-slate-100 p-1.5 rounded-xl shrink-0">
+                        <button onclick="switchView('grid')" id="btnGrid" class="px-4 rounded-lg bg-white shadow-sm text-blue-600 font-medium transition-all transform hover:scale-105"><i class="fas fa-th-large"></i></button>
+                        <button onclick="switchView('list')" id="btnList" class="px-4 rounded-lg text-slate-400 hover:text-slate-600 transition-all"><i class="fas fa-list"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-3 flex items-center justify-between px-2">
+                <span class="text-xs text-slate-500">تم العثور على <span id="countBadge" class="font-bold text-slate-800 text-sm">0</span> جامعة</span>
+                <div class="flex gap-3 text-[10px] font-bold bg-white px-3 py-1 rounded-full border border-slate-100 shadow-sm">
+                    <span class="flex items-center gap-1 text-green-700"><span class="w-2 h-2 rounded-full bg-green-500"></span> >50% سهل</span>
+                    <span class="flex items-center gap-1 text-amber-700"><span class="w-2 h-2 rounded-full bg-amber-500"></span> 15-50% متوسط</span>
+                    <span class="flex items-center gap-1 text-red-700"><span class="w-2 h-2 rounded-full bg-red-500"></span> <15% صعب</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Grid -->
+        <div id="resultsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 pb-20 transition-all duration-300">
+            <!-- JS Injection -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden flex flex-col items-center justify-center py-20 text-center">
+            <div class="w-24 h-24 bg-slate-100 rounded-full flex items-center justify-center mb-4">
+                <i class="fas fa-search-minus text-4xl text-slate-300"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-700">لا توجد نتائج مطابقة</h3>
+            <p class="text-slate-500 mt-2">جرب البحث عن "اسطنبول" أو "كارابوك" أو تغيير الفلتر.</p>
+        </div>
+    </section>
+
+    <!-- Detail Modal -->
+    <div id="detailsModal" class="fixed inset-0 z-[100] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity opacity-0" id="modalBackdrop"></div>
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-right shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg opacity-0 scale-95" id="modalPanel">
+                    
+                    <!-- Modal Content -->
+                    <div class="bg-gradient-to-r from-slate-900 to-slate-800 px-6 py-6 text-white flex justify-between items-start">
+                        <div>
+                            <h3 class="text-2xl font-bold" id="mName">University</h3>
+                            <p class="text-sm text-blue-200 mt-1 flex items-center gap-2"><i class="fas fa-map-pin"></i> <span id="mCity">City</span></p>
+                        </div>
+                        <button onclick="closeModal()" class="text-slate-400 hover:text-white bg-white/10 w-8 h-8 rounded-full flex items-center justify-center transition-all hover:rotate-90"><i class="fas fa-times"></i></button>
+                    </div>
+
+                    <div class="p-6">
+                        <!-- Stats Grid -->
+                        <div class="grid grid-cols-3 gap-3 mb-6">
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-center">
+                                <span class="block text-[10px] text-slate-400 uppercase font-bold mb-1">Global Rank</span>
+                                <span class="text-lg font-black text-blue-600" id="mGlobal">#</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-center">
+                                <span class="block text-[10px] text-slate-400 uppercase font-bold mb-1">Local Rank</span>
+                                <span class="text-lg font-black text-slate-700" id="mLocal">#</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-center">
+                                <span class="block text-[10px] text-slate-400 uppercase font-bold mb-1">نسبة القبول</span>
+                                <span class="text-lg font-black" id="mAcceptValue">%</span>
+                            </div>
+                        </div>
+
+                        <!-- Info List -->
+                        <div class="space-y-4 mb-8">
+                            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                                <span class="text-slate-500 text-sm font-medium">عدد المقاعد (الكوتا)</span>
+                                <span class="font-bold text-slate-800 bg-slate-100 px-3 py-1 rounded-lg" id="mQuota">0</span>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-400 uppercase mb-2">نبذة عن الجامعة</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed bg-blue-50/50 p-4 rounded-xl border-l-4 border-blue-500" id="mDesc">...</p>
+                            </div>
+                        </div>
+
+                        <!-- CTA -->
+                        <a href="#" id="mLink" target="_blank" class="flex w-full justify-center items-center gap-2 rounded-xl bg-blue-600 px-3 py-4 text-sm font-bold text-white shadow-lg shadow-blue-600/30 hover:bg-blue-700 hover:shadow-xl hover:-translate-y-1 transition-all">
+                            زيارة الموقع الرسمي <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA ENGINE (V4: With Percentage Estimates) ---
+        // AcceptRate Logic:
+        // Elite (Bogazici/ODTU): < 5%
+        // Major City (Istanbul/Ankara/Ege): 10-20%
+        // Regional Strong (Sakarya/Selcuk): 30-45%
+        // Developing/High Quota (Karabuk/Harran/Bingol): 60-90%
+        
+        const db = [
+            // --- TIER 1: THE ELITE (Hardest) ---
+            { id: 1, name: "Middle East Technical Uni. (ODTÜ)", city: "Ankara", local: 1, global: 531, quota: 350, acceptRate: 5, desc: "الدراسة بالإنجليزية 100%، تتطلب SAT عالٍ جداً.", url: "https://metu.edu.tr" },
+            { id: 2, name: "Boğaziçi Üniversitesi", city: "Istanbul", local: 4, global: 715, quota: 150, acceptRate: 2, desc: "أصعب جامعة حكومية في القبول، نخبة النخبة.", url: "https://bogazici.edu.tr" },
+            { id: 3, name: "İstanbul Teknik Üni. (İTÜ)", city: "Istanbul", local: 2, global: 593, quota: 650, acceptRate: 6, desc: "قلعة الهندسة، تتطلب خلفية رياضية قوية.", url: "https://itu.edu.tr" },
+            { id: 4, name: "Hacettepe Üniversitesi", city: "Ankara", local: 3, global: 651, quota: 400, acceptRate: 4, desc: "الرقم 1 طبياً، التنافس على مقاعد الطب فيها جنوني.", url: "https://hacettepe.edu.tr" },
+            { id: 5, name: "Ankara Üniversitesi", city: "Ankara", local: 5, global: 746, quota: 1800, acceptRate: 12, desc: "الأعرق في العاصمة، قوية في العلوم السياسية.", url: "https://ankara.edu.tr" },
+            { id: 6, name: "İstanbul Üniversitesi", city: "Istanbul", local: 6, global: 800, quota: 2500, acceptRate: 15, desc: "جامعة ضخمة، القبول فيها صعب لكن الكوتا كبيرة نسبياً.", url: "https://istanbul.edu.tr" },
+            { id: 93, name: "Galatasaray Üniversitesi", city: "Istanbul", local: 110, global: 2800, quota: 40, acceptRate: 1, desc: "فرانكفونية، مقاعد محدودة جداً (شبه مستحيلة).", url: "https://gsu.edu.tr" },
+
+            // --- TIER 2: STRONG & COMPETITIVE ---
+            { id: 12, name: "Gebze Teknik Üni.", city: "Kocaeli", local: 12, global: 1150, quota: 300, acceptRate: 10, desc: "معهد تكنولوجيا متقدم، يركز على البحث.", url: "https://gtu.edu.tr" },
+            { id: 13, name: "Yıldız Teknik Üni.", city: "Istanbul", local: 13, global: 1180, quota: 600, acceptRate: 10, desc: "موقع مركزي ومستوى أكاديمي مرموق.", url: "https://yildiz.edu.tr" },
+            { id: 7, name: "Ege Üniversitesi", city: "Izmir", local: 7, global: 900, quota: 2000, acceptRate: 18, desc: "جوهرة إزمير، حرم جامعي متكامل.", url: "https://ege.edu.tr" },
+            { id: 10, name: "Marmara Üniversitesi", city: "Istanbul", local: 10, global: 1050, quota: 1200, acceptRate: 15, desc: "تدرس بـ 4 لغات، منافسة عالية.", url: "https://marmara.edu.tr" },
+            { id: 8, name: "Gazi Üniversitesi", city: "Ankara", local: 8, global: 950, quota: 800, acceptRate: 14, desc: "تاريخية وقوية في الهندسة والتربية.", url: "https://gazi.edu.tr" },
+            { id: 9, name: "Dokuz Eylül Üniversitesi", city: "Izmir", local: 9, global: 1000, quota: 1600, acceptRate: 20, desc: "ممتازة في العلوم الإدارية والطبية.", url: "https://deu.edu.tr" },
+            { id: 11, name: "Erciyes Üniversitesi", city: "Kayseri", local: 11, global: 1100, quota: 2000, acceptRate: 25, desc: "جامعة بحثية قوية جداً وسط الأناضول.", url: "https://erciyes.edu.tr" },
+            { id: 15, name: "Çukurova Üniversitesi", city: "Adana", local: 15, global: 1250, quota: 1900, acceptRate: 22, desc: "حرم جامعي جميل جداً على البحيرة.", url: "https://cu.edu.tr" },
+
+            // --- TIER 3: BALANCED (Good Opportunities) ---
+            { id: 22, name: "Selçuk Üniversitesi", city: "Konya", local: 19, global: 1250, quota: 3500, acceptRate: 40, desc: "مدينة جامعية ضخمة، فرص قبول جيدة جداً.", url: "https://selcuk.edu.tr" },
+            { id: 20, name: "Sakarya Üniversitesi", city: "Sakarya", local: 28, global: 1500, quota: 2500, acceptRate: 35, desc: "قريبة لإسطنبول، وجهة مفضلة للعرب.", url: "https://sakarya.edu.tr" },
+            { id: 17, name: "Bursa Uludağ Üni.", city: "Bursa", local: 22, global: 1350, quota: 2200, acceptRate: 30, desc: "في قلب مدينة الصناعة، تعليم عملي قوي.", url: "https://uludag.edu.tr" },
+            { id: 16, name: "Akdeniz Üniversitesi", city: "Antalya", local: 20, global: 1300, quota: 1300, acceptRate: 25, desc: "السياحة والطب، موقع جغرافي رائع.", url: "https://akdeniz.edu.tr" },
+            { id: 19, name: "Ondokuz Mayıs (OMÜ)", city: "Samsun", local: 25, global: 1450, quota: 3000, acceptRate: 45, desc: "مركز امتحانات YÖS الأكبر، تستقبل الآلاف.", url: "https://omu.edu.tr" },
+            { id: 23, name: "Fırat Üniversitesi", city: "Elazig", local: 17, global: 1038, quota: 2200, acceptRate: 50, desc: "قفزة هائلة في التصنيف، ممتازة تكنولوجياً.", url: "https://firat.edu.tr" },
+            { id: 24, name: "Atatürk Üniversitesi", city: "Erzurum", local: 9, global: 1013, quota: 3500, acceptRate: 55, desc: "عريقة جداً، لكن بعدها الجغرافي يسهل القبول.", url: "https://atauni.edu.tr" },
+            { id: 26, name: "Kocaeli Üniversitesi", city: "Kocaeli", local: 32, global: 1650, quota: 1800, acceptRate: 30, desc: "قوية هندسياً لقربها من المصانع.", url: "https://kocaeli.edu.tr" },
+            { id: 18, name: "Karadeniz Teknik (KTÜ)", city: "Trabzon", local: 23, global: 1400, quota: 1500, acceptRate: 35, desc: "أفضل جامعة في منطقة البحر الأسود.", url: "https://ktu.edu.tr" },
+
+            // --- TIER 4: HIGH ACCEPTANCE (Golden Opportunities) ---
+            { id: 34, name: "Karabük Üniversitesi", city: "Karabuk", local: 70, global: 2000, quota: 5000, acceptRate: 85, desc: "الجامعة رقم 1 في عدد الطلاب الأجانب، قبول شبه مضمون.", url: "https://karabuk.edu.tr" },
+            { id: 35, name: "Harran Üniversitesi", city: "Sanliurfa", local: 65, global: 2100, quota: 2500, acceptRate: 80, desc: "تسهيلات كبيرة في القبول.", url: "https://harran.edu.tr" },
+            { id: 27, name: "Gaziantep Üniversitesi", city: "Gaziantep", local: 40, global: 1700, quota: 2500, acceptRate: 60, desc: "برامج باللغة الإنجليزية، وفرص قبول عالية.", url: "https://gantep.edu.tr" },
+            { id: 29, name: "Van Yüzüncü Yıl", city: "Van", local: 45, global: 1800, quota: 2400, acceptRate: 75, desc: "حرم جامعي ضخم، تشجع الطلاب الدوليين.", url: "https://yyu.edu.tr" },
+            { id: 45, name: "Sivas Cumhuriyet", city: "Sivas", local: 51, global: 1850, quota: 2800, acceptRate: 70, desc: "جامعة كبيرة وشاملة.", url: "https://cumhuriyet.edu.tr" },
+            { id: 42, name: "Kütahya Dumlupınar", city: "Kutahya", local: 75, global: 2300, quota: 2000, acceptRate: 70, desc: "بنية تحتية ممتازة وقبول سهل.", url: "https://dpu.edu.tr" },
+            { id: 43, name: "Afyon Kocatepe", city: "Afyon", local: 72, global: 2250, quota: 1700, acceptRate: 65, desc: "موقع استراتيجي وسط الطرق السريعة.", url: "https://aku.edu.tr" },
+            { id: 54, name: "Kastamonu Üniversitesi", city: "Kastamonu", local: 88, global: 2600, quota: 2200, acceptRate: 75, desc: "تركز على الغابات والسياحة، قبول سهل.", url: "https://kastamonu.edu.tr" },
+            { id: 57, name: "Sinop Üniversitesi", city: "Sinop", local: 115, global: 3000, quota: 700, acceptRate: 75, desc: "في أقصى الشمال، هادئة.", url: "https://sinop.edu.tr" },
+            { id: 52, name: "Yozgat Bozok", city: "Yozgat", local: 95, global: 2800, quota: 1400, acceptRate: 85, desc: "نامية، تبحث عن طلاب لملء المقاعد.", url: "https://bozok.edu.tr" },
+            { id: 61, name: "Iğdır Üniversitesi", city: "Igdir", local: 118, global: 3000, quota: 700, acceptRate: 90, desc: "أسهل الجامعات قبولاً، حدودية.", url: "https://igdir.edu.tr" },
+            { id: 63, name: "Bingöl Üniversitesi", city: "Bingol", local: 108, global: 2900, quota: 1200, acceptRate: 85, desc: "تتطور بسرعة، توفر سكن ومرافق.", url: "https://bingol.edu.tr" },
+            { id: 69, name: "Şırnak Üniversitesi", city: "Sirnak", local: 120, global: 3000, quota: 600, acceptRate: 92, desc: "تحتاج طلاب بشدة، القبول فوري تقريباً.", url: "https://sirnak.edu.tr" },
+            { id: 70, name: "Hakkari Üniversitesi", city: "Hakkari", local: 125, global: 3000, quota: 450, acceptRate: 90, desc: "بعيدة جداً، لذا المنافسة معدومة.", url: "https://hakkari.edu.tr" },
+            { id: 38, name: "Balıkesir Üniversitesi", city: "Balikesir", local: 62, global: 2100, quota: 1100, acceptRate: 50, desc: "موقع جيد وقبول معقول.", url: "https://balikesir.edu.tr" },
+            { id: 33, name: "Trakya Üniversitesi", city: "Edirne", local: 60, global: 2000, quota: 2000, acceptRate: 55, desc: "بوابة البلقان، كثافة طلابية عالية.", url: "https://trakya.edu.tr" },
+            { id: 14, name: "Anadolu Üniversitesi", city: "Eskisehir", local: 18, global: 1200, quota: 2500, acceptRate: 45, desc: "تعليم مفتوح ونظامي قوي.", url: "https://anadolu.edu.tr" },
+            { id: 21, name: "Eskişehir Osmangazi", city: "Eskisehir", local: 30, global: 1550, quota: 1100, acceptRate: 35, desc: "ممتازة طبياً.", url: "https://ogu.edu.tr" },
+            { id: 25, name: "İnönü Üniversitesi", city: "Malatya", local: 35, global: 1600, quota: 1800, acceptRate: 45, desc: "ممتازة في الطب.", url: "https://inonu.edu.tr" },
+            { id: 28, name: "Mersin Üniversitesi", city: "Mersin", local: 42, global: 1750, quota: 1300, acceptRate: 40, desc: "على البحر المتوسط.", url: "https://mersin.edu.tr" },
+            { id: 30, name: "Süleyman Demirel", city: "Isparta", local: 38, global: 1600, quota: 1900, acceptRate: 55, desc: "مدينة الورود، تعليم جيد.", url: "https://sdu.edu.tr" },
+            { id: 31, name: "Dicle Üniversitesi", city: "Diyarbakir", local: 48, global: 1850, quota: 1900, acceptRate: 60, desc: "عريقة في الشرق.", url: "https://dicle.edu.tr" },
+            { id: 32, name: "Pamukkale Üniversitesi", city: "Denizli", local: 50, global: 1900, quota: 1100, acceptRate: 40, desc: "مدينة سياحية.", url: "https://pau.edu.tr" },
+            { id: 36, name: "Bolu Abant İzzet Baysal", city: "Bolu", local: 55, global: 1950, quota: 1200, acceptRate: 45, desc: "طبيعة خلابة.", url: "https://ibu.edu.tr" },
+            { id: 37, name: "Çanakkale Onsekiz Mart", city: "Canakkale", local: 58, global: 1900, quota: 1300, acceptRate: 45, desc: "تاريخية.", url: "https://comu.edu.tr" },
+            { id: 39, name: "Muğla Sıtkı Koçman", city: "Mugla", local: 66, global: 2200, quota: 900, acceptRate: 40, desc: "في قلب السياحة.", url: "https://mu.edu.tr" },
+            { id: 40, name: "Aydın Adnan Menderes", city: "Aydin", local: 64, global: 2150, quota: 1200, acceptRate: 45, desc: "قريبة لإزمير.", url: "https://adu.edu.tr" },
+            { id: 41, name: "Manisa Celal Bayar", city: "Manisa", local: 52, global: 1900, quota: 1400, acceptRate: 45, desc: "قريبة لإزمير.", url: "https://cbu.edu.tr" },
+            { id: 44, name: "Tokat Gaziosmanpaşa", city: "Tokat", local: 68, global: 2200, quota: 1800, acceptRate: 65, desc: "داعمة للطلاب.", url: "https://gop.edu.tr" },
+            { id: 46, name: "Düzce Üniversitesi", city: "Duzce", local: 45, global: 1800, quota: 1400, acceptRate: 60, desc: "تتطور.", url: "https://duzce.edu.tr" },
+            { id: 47, name: "Kahramanmaraş Sütçü", city: "K.Maras", local: 69, global: 2200, quota: 2300, acceptRate: 65, desc: "صناعية.", url: "https://ksu.edu.tr" },
+            { id: 48, name: "Niğde Ömer Halisdemir", city: "Nigde", local: 63, global: 2100, quota: 1600, acceptRate: 65, desc: "رخيصة.", url: "https://ohu.edu.tr" },
+            { id: 49, name: "Aksaray Üniversitesi", city: "Aksaray", local: 80, global: 2500, quota: 1200, acceptRate: 70, desc: "وسطى.", url: "https://aksaray.edu.tr" },
+            { id: 50, name: "Nevşehir Hacı Bektaş", city: "Nevsehir", local: 85, global: 2600, quota: 950, acceptRate: 60, desc: "سياحية.", url: "https://nevsehir.edu.tr" },
+            { id: 51, name: "Kırşehir Ahi Evran", city: "Kirsehir", local: 90, global: 2700, quota: 1100, acceptRate: 70, desc: "زراعية.", url: "https://ahievran.edu.tr" },
+            { id: 53, name: "Recep Tayyip Erdoğan", city: "Rize", local: 49, global: 1850, quota: 1300, acceptRate: 65, desc: "حديثة.", url: "https://erdogan.edu.tr" },
+            { id: 55, name: "Giresun Üniversitesi", city: "Giresun", local: 92, global: 2700, quota: 950, acceptRate: 70, desc: "ساحلية.", url: "https://giresun.edu.tr" },
+            { id: 56, name: "Ordu Üniversitesi", city: "Ordu", local: 96, global: 2800, quota: 900, acceptRate: 70, desc: "خضراء.", url: "https://odu.edu.tr" },
+            { id: 58, name: "Hitit Üniversitesi", city: "Corum", local: 83, global: 2500, quota: 1200, acceptRate: 70, desc: "آثار.", url: "https://hitit.edu.tr" },
+            { id: 59, name: "Amasya Üniversitesi", city: "Amasya", local: 96, global: 2800, quota: 900, acceptRate: 70, desc: "تاريخية.", url: "https://amasya.edu.tr" },
+            { id: 60, name: "Kafkas Üniversitesi", city: "Kars", local: 82, global: 2500, quota: 1500, acceptRate: 65, desc: "باردة.", url: "https://kafkas.edu.tr" },
+            { id: 62, name: "Ağrı İbrahim Çeçen", city: "Agri", local: 102, global: 2900, quota: 1100, acceptRate: 75, desc: "شرقية.", url: "https://agri.edu.tr" },
+            { id: 64, name: "Muş Alparslan", city: "Mus", local: 116, global: 3000, quota: 900, acceptRate: 80, desc: "سهلة.", url: "https://alparslan.edu.tr" },
+            { id: 65, name: "Bitlis Eren", city: "Bitlis", local: 114, global: 3000, quota: 600, acceptRate: 80, desc: "معمارية.", url: "https://beu.edu.tr" },
+            { id: 66, name: "Siirt Üniversitesi", city: "Siirt", local: 106, global: 2900, quota: 950, acceptRate: 80, desc: "دافئة.", url: "https://siirt.edu.tr" },
+            { id: 67, name: "Batman Üniversitesi", city: "Batman", local: 104, global: 2900, quota: 1000, acceptRate: 75, desc: "صناعية.", url: "https://batman.edu.tr" },
+            { id: 68, name: "Mardin Artuklu", city: "Mardin", local: 99, global: 2800, quota: 1200, acceptRate: 70, desc: "سياحية.", url: "https://artuklu.edu.tr" },
+            { id: 71, name: "Adıyaman Üniversitesi", city: "Adiyaman", local: 94, global: 2800, quota: 1000, acceptRate: 70, desc: "طبية.", url: "https://adiyaman.edu.tr" },
+            { id: 72, name: "Kilis 7 Aralık", city: "Kilis", local: 109, global: 2900, quota: 1000, acceptRate: 75, desc: "حدودية.", url: "https://kilis.edu.tr" },
+            { id: 73, name: "Osmaniye Korkut Ata", city: "Osmaniye", local: 97, global: 2800, quota: 550, acceptRate: 70, desc: "هندسية.", url: "https://osmaniye.edu.tr" },
+            { id: 74, name: "İskenderun Teknik", city: "Hatay", local: 85, global: 2600, quota: 500, acceptRate: 40, desc: "تقنية.", url: "https://iste.edu.tr" },
+            { id: 75, name: "Hatay Mustafa Kemal", city: "Hatay", local: 60, global: 2000, quota: 1500, acceptRate: 50, desc: "شاملة.", url: "https://mku.edu.tr" },
+            { id: 76, name: "Tekirdağ Namık Kemal", city: "Tekirdag", local: 72, global: 2250, quota: 1200, acceptRate: 50, desc: "قريبة.", url: "https://nku.edu.tr" },
+            { id: 77, name: "Kırklareli Üniversitesi", city: "Kirklareli", local: 93, global: 2700, quota: 900, acceptRate: 65, desc: "هادئة.", url: "https://klu.edu.tr" },
+            { id: 78, name: "Yalova Üniversitesi", city: "Yalova", local: 100, global: 2800, quota: 500, acceptRate: 45, desc: "بحرية.", url: "https://yalova.edu.tr" },
+            { id: 79, name: "Bilecik Şeyh Edebali", city: "Bilecik", local: 91, global: 2700, quota: 600, acceptRate: 60, desc: "عثمانية.", url: "https://bilecik.edu.tr" },
+            { id: 80, name: "Bandırma Onyedi Eylül", city: "Balikesir", local: 103, global: 2900, quota: 650, acceptRate: 60, desc: "اقتصادية.", url: "https://bandirma.edu.tr" },
+            { id: 81, name: "Uşak Üniversitesi", city: "Usak", local: 89, global: 2600, quota: 1200, acceptRate: 65, desc: "صناعية.", url: "https://usak.edu.tr" },
+            { id: 82, name: "Karamanoğlu Mehmetbey", city: "Karaman", local: 87, global: 2600, quota: 1100, acceptRate: 65, desc: "لغوية.", url: "https://kmu.edu.tr" },
+            { id: 83, name: "Bartın Üniversitesi", city: "Bartin", local: 101, global: 2900, quota: 750, acceptRate: 70, desc: "خضراء.", url: "https://bartin.edu.tr" },
+            { id: 84, name: "Tunceli Munzur", city: "Tunceli", local: 100, global: 2800, quota: 500, acceptRate: 80, desc: "طبيعية.", url: "https://munzur.edu.tr" },
+            { id: 85, name: "Ardahan Üniversitesi", city: "Ardahan", local: 122, global: 3000, quota: 400, acceptRate: 90, desc: "باردة.", url: "https://ardahan.edu.tr" },
+            { id: 86, name: "Gümüşhane Üniversitesi", city: "Gumushane", local: 105, global: 2900, quota: 900, acceptRate: 75, desc: "جبلية.", url: "https://gumushane.edu.tr" },
+            { id: 87, name: "Bayburt Üniversitesi", city: "Bayburt", local: 112, global: 3000, quota: 600, acceptRate: 85, desc: "صغيرة.", url: "https://bayburt.edu.tr" },
+            { id: 88, name: "Artvin Çoruh", city: "Artvin", local: 110, global: 3000, quota: 600, acceptRate: 80, desc: "غابات.", url: "https://artvin.edu.tr" },
+            { id: 89, name: "İstanbul Medeniyet", city: "Istanbul", local: 35, global: 1600, quota: 450, acceptRate: 20, desc: "آسيوية.", url: "https://medeniyet.edu.tr" },
+            { id: 90, name: "Ankara Yıldırım Beyazıt", city: "Ankara", local: 33, global: 1550, quota: 600, acceptRate: 25, desc: "دولية.", url: "https://aybu.edu.tr" },
+            { id: 91, name: "Sağlık Bilimleri", city: "Istanbul", local: 27, global: 1500, quota: 1500, acceptRate: 20, desc: "مستشفيات.", url: "https://sbu.edu.tr" },
+            { id: 92, name: "Türk-Alman", city: "Istanbul", local: 95, global: 2800, quota: 100, acceptRate: 5, desc: "شراكة.", url: "https://tau.edu.tr" },
+            { id: 94, name: "İzmir Yüksek Teknoloji", city: "Izmir", local: 29, global: 1500, quota: 150, acceptRate: 10, desc: "بحثية.", url: "https://iyte.edu.tr" },
+            { id: 95, name: "İzmir Kâtip Çelebi", city: "Izmir", local: 37, global: 1600, quota: 600, acceptRate: 25, desc: "نامية.", url: "https://ikcu.edu.tr" },
+            { id: 96, name: "İzmir Bakırçay", city: "Izmir", local: 100, global: 2800, quota: 300, acceptRate: 50, desc: "تكنولوجية.", url: "https://bakircay.edu.tr" },
+            { id: 97, name: "İzmir Demokrasi", city: "Izmir", local: 105, global: 2900, quota: 350, acceptRate: 55, desc: "عامة.", url: "https://idu.edu.tr" },
+            { id: 98, name: "Ankara Hacı Bayram Veli", city: "Ankara", local: 60, global: 2000, quota: 900, acceptRate: 40, desc: "أدبية.", url: "https://hacibayram.edu.tr" },
+            { id: 99, name: "Eskişehir Teknik", city: "Eskisehir", local: 48, global: 1800, quota: 1000, acceptRate: 35, desc: "طيران.", url: "https://eskisehir.edu.tr" },
+            { id: 100, name: "Konya Teknik", city: "Konya", local: 50, global: 1900, quota: 800, acceptRate: 40, desc: "هندسة.", url: "https://ktun.edu.tr" }
+        ];
+
+        // --- CORE LOGIC ---
+        let currentView = 'grid';
+        const container = document.getElementById('resultsContainer');
+        const countBadge = document.getElementById('countBadge');
+
+        // Helper: Get Color Class based on Acceptance Rate
+        function getRateClass(rate) {
+            if(rate > 50) return 'rate-high'; // Easy (Green)
+            if(rate >= 15) return 'rate-med'; // Med (Orange)
+            return 'rate-low'; // Hard (Red)
+        }
+
+        function render(data) {
+            container.innerHTML = '';
+            countBadge.innerText = data.length;
+            
+            if(data.length === 0) {
+                document.getElementById('emptyState').classList.remove('hidden');
+                return;
+            } else {
+                document.getElementById('emptyState').classList.add('hidden');
+            }
+
+            data.forEach((uni, idx) => {
+                const card = document.createElement('div');
+                card.className = `uni-card bg-white rounded-2xl overflow-hidden ${currentView === 'list' ? 'flex flex-col md:flex-row items-center p-4 gap-6' : 'flex flex-col p-5 relative group'}`;
+                card.style.animation = `fadeIn 0.4s ease forwards ${idx * 0.02}s`;
+                card.style.opacity = '0'; 
+
+                // Badges logic
+                const rateClass = getRateClass(uni.acceptRate);
+                let globalBadge = '';
+                if(uni.global <= 600) globalBadge = `<span class="bg-blue-600 text-white text-[10px] px-2 py-0.5 rounded shadow-sm">Top 600 🌍</span>`;
+
+                if (currentView === 'grid') {
+                    card.innerHTML = `
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">#${uni.local} محلي</span>
+                            <span class="text-[10px] text-slate-400 font-medium">${uni.city}</span>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h3 class="font-bold text-slate-800 text-lg leading-tight mb-1 h-14 overflow-hidden group-hover:text-blue-600 transition-colors">${uni.name}</h3>
+                            <div class="flex gap-1 flex-wrap h-5 overflow-hidden">${globalBadge}</div>
+                        </div>
+
+                        <div class="mt-auto grid grid-cols-2 gap-3 text-center mb-4">
+                            <div class="bg-slate-50 rounded-xl p-2 border border-slate-100">
+                                <span class="block text-[10px] text-slate-400 uppercase font-bold">الكوتا</span>
+                                <span class="text-sm font-black text-slate-700">${uni.quota}</span>
+                            </div>
+                            <div class="${rateClass} rounded-xl p-2 flex flex-col items-center justify-center">
+                                <span class="block text-[10px] uppercase font-bold opacity-80">القبول</span>
+                                <span class="text-sm font-black">%${uni.acceptRate}</span>
+                            </div>
+                        </div>
+
+                        <button onclick="openModal(${uni.id})" class="w-full py-3 bg-white border border-blue-100 text-blue-600 text-xs font-bold rounded-xl hover:bg-blue-600 hover:text-white transition-all shadow-sm">
+                            عرض التفاصيل
+                        </button>
+                    `;
+                } else {
+                    card.innerHTML = `
+                        <div class="flex-grow text-center md:text-right min-w-[200px]">
+                            <div class="flex items-center gap-2 justify-center md:justify-start mb-1">
+                                <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 rounded">#${uni.local}</span>
+                                ${globalBadge}
+                            </div>
+                            <h3 class="font-bold text-slate-800 text-lg">${uni.name}</h3>
+                            <p class="text-xs text-slate-400"><i class="fas fa-map-marker-alt"></i> ${uni.city}</p>
+                        </div>
+                        
+                        <div class="flex gap-8 px-6 border-t md:border-t-0 md:border-r border-slate-100 pt-4 md:pt-0 justify-center w-full md:w-auto items-center">
+                            <div class="text-center w-20">
+                                <span class="block text-[10px] text-slate-400 font-bold">عالمياً</span>
+                                <span class="font-black text-blue-600 text-lg">#${uni.global}</span>
+                            </div>
+                            <div class="text-center w-20">
+                                <span class="block text-[10px] text-slate-400 font-bold">الكوتا</span>
+                                <span class="font-black text-slate-700 text-lg">${uni.quota}</span>
+                            </div>
+                            <div class="text-center w-20">
+                                <span class="block text-[10px] text-slate-400 font-bold">القبول</span>
+                                <span class="font-black text-lg px-2 py-0.5 rounded-lg ${rateClass}">%${uni.acceptRate}</span>
+                            </div>
+                        </div>
+
+                        <div class="w-full md:w-auto mt-2 md:mt-0">
+                            <button onclick="openModal(${uni.id})" class="w-full md:w-32 py-3 bg-slate-50 hover:bg-blue-600 hover:text-white text-slate-600 text-xs font-bold rounded-xl transition-all">عرض</button>
+                        </div>
+                    `;
+                }
+                container.appendChild(card);
+            });
+        }
+
+        function filterData() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const sort = document.getElementById('sortFilter').value;
+
+            let filtered = db.filter(u => u.name.toLowerCase().includes(search) || u.city.toLowerCase().includes(search));
+
+            filtered.sort((a, b) => {
+                if(sort === 'globalAsc') return a.global - b.global;
+                if(sort === 'quotaDesc') return b.quota - a.quota;
+                if(sort === 'acceptDesc') return b.acceptRate - a.acceptRate; // High % first
+                if(sort === 'acceptAsc') return a.acceptRate - b.acceptRate; // Low % first
+                return 0;
+            });
+
+            render(filtered);
+        }
+
+        // --- UI & Events ---
+        function switchView(v) {
+            currentView = v;
+            // Update buttons
+            document.getElementById('btnGrid').className = v === 'grid' ? 'px-4 rounded-lg bg-white shadow-sm text-blue-600 font-medium transition-all' : 'px-4 rounded-lg text-slate-400 transition-all';
+            document.getElementById('btnList').className = v === 'list' ? 'px-4 rounded-lg bg-white shadow-sm text-blue-600 font-medium transition-all' : 'px-4 rounded-lg text-slate-400 transition-all';
+            
+            // Re-render
+            container.style.opacity = '0';
+            setTimeout(() => {
+                container.className = v === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 pb-20' : 'flex flex-col gap-4 pb-20';
+                filterData();
+                container.style.opacity = '1';
+            }, 200);
+        }
+
+        // --- Chart ---
+        function initChart() {
+            Chart.defaults.font.family = "'Tajawal', sans-serif";
+            const top = [...db].sort((a,b) => a.global - b.global).slice(0, 10);
+            
+            new Chart(document.getElementById('globalChart'), {
+                type: 'bar',
+                data: {
+                    labels: top.map(x => x.name.split(' ').slice(0,2).join(' ')),
+                    datasets: [{
+                        label: 'ترتيب 2025 (الأقل هو الأفضل)',
+                        data: top.map(x => x.global),
+                        backgroundColor: (ctx) => {
+                            const val = ctx.raw;
+                            return val < 600 ? '#2563eb' : '#60a5fa'; // Darker for top 600
+                        },
+                        borderRadius: 8,
+                        barThickness: 40
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { grid: { borderDash: [5, 5] }, title: {display: true, text: 'Global Rank'} },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // --- Modal ---
+        const modal = document.getElementById('detailsModal');
+        const mBackdrop = document.getElementById('modalBackdrop');
+        const mPanel = document.getElementById('modalPanel');
+
+        function openModal(id) {
+            const u = db.find(x => x.id === id);
+            if(!u) return;
+
+            // Populate
+            document.getElementById('mName').textContent = u.name;
+            document.getElementById('mCity').textContent = u.city;
+            document.getElementById('mGlobal').textContent = '#' + u.global;
+            document.getElementById('mLocal').textContent = '#' + u.local;
+            document.getElementById('mQuota').textContent = u.quota;
+            document.getElementById('mDesc').textContent = u.desc;
+            document.getElementById('mLink').href = u.url;
+            
+            // Percentage Logic
+            const rateEl = document.getElementById('mAcceptValue');
+            rateEl.textContent = `%${u.acceptRate}`;
+            rateEl.className = `text-lg font-black ${u.acceptRate > 50 ? 'text-green-600' : u.acceptRate > 20 ? 'text-amber-500' : 'text-red-600'}`;
+
+            // Show
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                mBackdrop.classList.remove('opacity-0');
+                mPanel.classList.remove('opacity-0', 'scale-95');
+            }, 10);
+        }
+
+        function closeModal() {
+            mBackdrop.classList.add('opacity-0');
+            mPanel.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
+
+        // Init
+        window.addEventListener('DOMContentLoaded', () => {
+            filterData();
+            initChart();
+            
+            document.getElementById('searchInput').addEventListener('input', filterData);
+            document.getElementById('sortFilter').addEventListener('change', filterData);
+        });
+        
+        // CSS Animation
+        const style = document.createElement('style');
+        style.innerHTML = `@keyframes fadeIn { to { opacity: 1; } }`;
+        document.head.appendChild(style);
+
+    </script>
+</body>
+</html>
